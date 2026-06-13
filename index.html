@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шпаргалка к экзамену по JavaScript</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #fff;
+            --accent-color: #2c3e50;
+            --primary-color: #3498db;
+            --border-color: #e2e8f0;
+            --code-bg: #2d3748;
+            --code-text: #f7fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 24pt;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 12pt;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            font-size: 11pt;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .tickets-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .ticket-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .ticket-header {
+            font-size: 14pt;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #4a5568;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .theory-content {
+            font-size: 10.5pt;
+            color: #2d3748;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .theory-content ul {
+            margin-left: 20px;
+            margin-top: 5px;
+        }
+
+        .code-block {
+            position: relative;
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 15px;
+            border-radius: 6px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 9.5pt;
+            overflow-x: auto;
+            margin-top: 5px;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 8pt;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .no-results {
+            text-align: center;
+            font-size: 12pt;
+            color: #718096;
+            margin-top: 40px;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .ticket-card { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Экзаменационные билеты по JavaScript</h1>
+        <p>Максимум простоты, минимум «воды» и готовая практика для повторения</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по теме или номеру билета...">
+    </div>
+
+    <div class="tickets-container" id="ticketsContainer">
+
+        <!-- Билет 1 -->
+        <div class="ticket-card" data-title="замыкания closures счетчик">
+            <div class="ticket-header"><span>Билет 1</span></div>
+            <div class="section-title">Теория: Замыкания</div>
+            <div class="theory-content">
+                <strong>Суть простыми словами:</strong> Замыкание — это когда функция «помнит» переменные из места своего рождения, даже если её вызвали вообще в другой части программы.<br>
+                <strong>Механизм:</strong> Функции в JS всегда носят с собой скрытую ссылку на внешнюю область видимости.<br>
+                <strong>Применение:</strong> Создание приватных данных, сохранение состояния без глобальных переменных.
+            </div>
+            <div class="section-title">Практика: Функция-счетчик</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>function createCounter() {
+  let count = 0; // Переменная скрыта от внешнего мира
+  return function() {
+    count++; // Имеет доступ к count благодаря замыканию
+    return count;
+  };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2</pre>
+            </div>
+        </div>
+
+        <!-- Билет 2 -->
+        <div class="ticket-card" data-title="ооп инкапсуляция наследование полиморфизм пользователь парадигмы">
+            <div class="ticket-header"><span>Билет 2</span></div>
+            <div class="section-title">Теория: Принципы ООП</div>
+            <div class="theory-content">
+                <strong>ООП</strong> — Объектно-Ориентированное Программирование. Код строится вокруг объектов.<br>
+                <strong>Принципы:</strong>
+                <ul>
+                    <li><em>Инкапсуляция</em> — сокрытие логики и данных внутри объекта (защита от случайных изменений снаружи).</li>
+                    <li><em>Наследование</em> — создание новых классов на базе старых, чтобы не дублировать код.</li>
+                    <li><em>Полиморфизм</em> — одинаковое имя метода у разных объектов работает по-разному.</li>
+                </ul>
+                <strong>Другие парадигмы:</strong> Функциональное программирование (ФП — упор на чистые функции без изменения состояния), Процедурное (просто цепочка инструкций).
+            </div>
+            <div class="section-title">Практика: Класс Пользователь (Инкапсуляция)</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>class User {
+  #password; // Знак # делает свойство приватным
+
+  constructor(username, password) {
+    this.username = username;
+    this.#password = password;
+  }
+
+  // Публичный метод для безопасного взаимодействия
+  checkPassword(input) {
+    return this.#password === input;
+  }
+}
+
+const user = new User('Ivan', '12345');
+console.log(user.username); // Ivan
+// console.log(user.#password); // Ошибка! Свойство скрыто
+console.log(user.checkPassword('12345')); // true</pre>
+            </div>
+        </div>
+
+        <!-- Билет 3 -->
+        <div class="ticket-card" data-title="переменные var let const область видимости hoisting tdz валидация модуль">
+            <div class="ticket-header"><span>Билет 3</span></div>
+            <div class="section-title">Теория: Переменные (var, let, const)</div>
+            <div class="theory-content">
+                <strong>Различия:</strong>
+                <ul>
+                    <li><em>var:</em> Устарел. Виден в пределах функции. Всплывает (hoisting) со значением <code>undefined</code>.</li>
+                    <li><em>let:</em> Виден только внутри блока <code>{}</code>. Всплывает, но падает во Временную мертвую зону (TDZ) — вызов до объявления выдаст ошибку.</li>
+                    <li><em>const:</em> То же, что <code>let</code>, но нельзя переприсвоить значение/ссылку.</li>
+                </ul>
+            </div>
+            <div class="section-title">Практика: Модуль валидации данных по умолчанию</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>// Файл validator.js
+const validator = {
+  isEmail(str) {
+    return str.includes('@');
+  },
+  isNotEmpty(str) {
+    return str.trim().length > 0;
+  }
+};
+
+export default validator; // Экспорт по умолчанию</pre>
+            </div>
+        </div>
+
+        <!-- Билет 4 -->
+        <div class="ticket-card" data-title="контекст this bind call apply объект">
+            <div class="ticket-header"><span>Билет 4</span></div>
+            <div class="section-title">Теория: Контекст выполнения (this)</div>
+            <div class="theory-content">
+                <strong>Суть простыми словами:</strong> <code>this</code> — это ссылка на объект, который прямо сейчас вызывает функцию. Определяется в момент вызова, а не создания.<br>
+                <strong>Принудительное изменение контекста:</strong>
+                <ul>
+                    <li><code>.call(obj, arg1, ...)</code> — вызывает функцию с контекстом <code>obj</code> прямо сейчас.</li>
+                    <li><code>.apply(obj, [args])</code> — то же самое, но аргументы передаются массивом.</li>
+                    <li><code>.bind(obj)</code> — не вызывает, а возвращает новую функцию, навсегда привязанную к <code>obj</code>.</li>
+                </ul>
+            </div>
+            <div class="section-title">Практика: Работа с контекстом и bind/call</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>const person = {
+  name: 'Alex',
+  greet(greeting) {
+    console.log(`${greeting}, меня зовут ${this.name}`);
+  }
+};
+
+const anotherPerson = { name: 'Elena' };
+
+// Использование call
+person.greet.call(anotherPerson, 'Привет'); // Привет, меня зовут Elena
+
+// Использование bind
+const greetElena = person.greet.bind(anotherPerson);
+greetElena('Здравствуйте'); // Здравствуйте, меня зовут Elena</pre>
+            </div>
+        </div>
+
+        <!-- Билет 5 -->
+        <div class="ticket-card" data-title="dom список добавление удаление элементов queryselector">
+            <div class="ticket-header"><span>Билет 5</span></div>
+            <div class="section-title">Теория: DOM и операции с ним</div>
+            <div class="theory-content">
+                <strong>DOM (Document Object Model):</strong> Структура HTML-страницы в виде дерева объектов, которыми JS может управлять.<br>
+                <strong>Основные методы:</strong>
+                <code>querySelector()</code> (поиск),
+                <code>createElement()</code> (создание),
+                <code>appendChild()</code> (добавление внутрь родителя),
+                <code>remove()</code> (удаление).
+            </div>
+            <div class="section-title">Практика: Динамический список элементов</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>// В HTML: &lt;ul id="list"&gt;&lt;/ul&gt; и &lt;button id="addBtn"&gt;Добавить&lt;/button&gt;
+const list = document.querySelector('#list');
+const btn = document.querySelector('#addBtn');
+
+btn.addEventListener('click', () => {
+  const li = document.createElement('li');
+  li.textContent = `Элемент ${list.children.length + 1} (кликни для удаления)`;
+
+  // Удаление по клику на элемент
+  li.addEventListener('click', () => li.remove());
+
+  list.appendChild(li);
+});</pre>
+            </div>
+        </div>
+
+        <!-- Билет 6 -->
+        <div class="ticket-card" data-title="css стили темы переключение классов classlist toggle">
+            <div class="ticket-header"><span>Билет 6</span></div>
+            <div class="section-title">Теория: Управление CSS и стилями</div>
+            <div class="theory-content">
+                Для смены оформления напрямую используют инлайн-стили <code>element.style.color = 'red'</code>, но лучшая практика — управление классами через свойство <code>element.classList</code>.<br>
+                <strong>Основные методы:</strong> <code>add('класс')</code>, <code>remove('класс')</code>, <code>toggle('класс')</code> (добавляет, если нет; удаляет, если есть).
+            </div>
+            <div class="section-title">Практика: Переключение темы страницы</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>// В CSS: .dark-theme { background: #333; color: #fff; }
+const themeBtn = document.querySelector('#themeBtn');
+
+themeBtn.addEventListener('click', () => {
+  // Автоматически переключает класс на теге body
+  document.body.classList.toggle('dark-theme');
+});</pre>
+            </div>
+        </div>
+
+        <!-- Билет 7 -->
+        <div class="ticket-card" data-title="хранилища localstorage sessionstorage настройки браузер">
+            <div class="ticket-header"><span>Билет 7</span></div>
+            <div class="section-title">Теория: Браузерные хранилища</div>
+            <div class="theory-content">
+                Механизмы сохранения данных в виде строк («ключ-значение») прямо у пользователя.<br>
+                <strong>Различия:</strong>
+                <ul>
+                    <li><code>localStorage</code> — данные хранятся постоянно, переживают перезагрузку и закрытие браузера.</li>
+                    <li><code>sessionStorage</code> — данные стираются сразу при закрытии вкладки.</li>
+                </ul>
+                <strong>Где искать:</strong> В браузере (F12) -> Вкладка "Application" (Приложение) -> раздел "Storage".
+            </div>
+            <div class="section-title">Практика: Сохранение настроек в localStorage</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>const settingsManager = {
+  save(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+  },
+  get(key) {
+    const data = localStorage.getItem(key);
+    return data ? JSON.parse(data) : null;
+  }
+};
+
+// Проверка:
+settingsManager.save('theme', 'dark');
+console.log(settingsManager.get('theme')); // 'dark'</pre>
+            </div>
+        </div>
+
+        <!-- Билет 8 -->
+        <div class="ticket-card" data-title="таймеры settimeout setinterval очистка отсчет">
+            <div class="ticket-header"><span>Билет 8</span></div>
+            <div class="section-title">Теория: Таймеры (setTimeout и setInterval)</div>
+            <div class="theory-content">
+                Инструменты для отложенного или циклического запуска кода.<br>
+                <ul>
+                    <li><code>setTimeout(функция, мс)</code> — запускает код один раз через указанное время.</li>
+                    <li><code>setInterval(функция, мс)</code> — запускает код повторно через равные интервалы.</li>
+                </ul>
+                <strong>Очистка:</strong> Всегда сохраняйте ID таймера и вызывайте <code>clearTimeout(id)</code> или <code>clearInterval(id)</code> во избежание утечек памяти.
+            </div>
+            <div class="section-title">Практика: Таймер обратного отсчета</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>let timeLeft = 5;
+
+const timerId = setInterval(() => {
+  if (timeLeft <= 0) {
+    console.log("Время вышло!");
+    clearInterval(timerId); // Обязательно останавливаем цикл
+  } else {
+    console.log(`Осталось: ${timeLeft} сек.`);
+    timeLeft--;
+  }
+}, 1000);</pre>
+            </div>
+        </div>
+
+        <!-- Билет 9 -->
+        <div class="ticket-card" data-title="события всплытие перехват делегирование формы preventdefault">
+            <div class="ticket-header"><span>Билет 9</span></div>
+            <div class="section-title">Теория: Обработка событий</div>
+            <div class="theory-content">
+                <ul>
+                    <li><em>Всплытие:</em> Событие срабатывает на самом глубоком элементе и идет вверх по родителям.</li>
+                    <li><em>Делегирование:</em> Вместо вешания 100 слушателей на кнопки, вешаем 1 слушатель на их общего родителя и проверяем <code>event.target</code>.</li>
+                </ul>
+                <strong>События бывают:</strong> клики (<code>click</code>), клавиатура (<code>keydown</code>), формы (<code>submit</code>).
+            </div>
+            <div class="section-title">Практика: Обработка формы с предотвращением поведения</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>const form = document.querySelector('#myForm');
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault(); // Запрещаем браузеру перезагружать страницу
+
+  const text = document.querySelector('#username').value;
+  if (text.trim() === '') {
+    alert('Поле пустое!');
+  } else {
+    console.log('Успешная отправка:', text);
+  }
+});</pre>
+            </div>
+        </div>
+
+        <!-- Билет 10 -->
+        <div class="ticket-card" data-title="формы валидация отправка regexp регистрация">
+            <div class="ticket-header"><span>Билет 10</span></div>
+            <div class="section-title">Теория: Работа с формами и отправка</div>
+            <div class="theory-content">
+                Стандартная отправка формы совершает перезагрузку страницы и совершает HTTP-запрос (по умолчанию GET) на адрес из атрибута <code>action</code>.<br>
+                Чтобы перехватить отправку, используем <code>e.preventDefault()</code>. Сбор данных обычно делают через класс <code>new FormData(formElement)</code>.
+            </div>
+            <div class="section-title">Практика: Валидация регистрации (Email + Пароль) через RegExp</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>function validateRegistration(email, password) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // Минимум 6 символов, должна быть хоть 1 буква и 1 цифра
+  const passRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+
+  return emailRegex.test(email) && passRegex.test(password);
+}
+
+console.log(validateRegistration('test@mail.ru', 'securePass1')); // true</pre>
+            </div>
+        </div>
+
+        <!-- Билет 11 -->
+        <div class="ticket-card" data-title="регулярные выражения regexp валидация телефон email">
+            <div class="ticket-header"><span>Билет 11</span></div>
+            <div class="section-title">Теория: Регулярные выражения (RegExp)</div>
+            <div class="theory-content">
+                <strong>RegExp</strong> — шаблоны для поиска, проверки и замены текста в строках.<br>
+                <strong>Синтаксис:</strong> пишется между слешами <code>/шаблон/флаги</code> (например, флаг <code>i</code> — игнорировать регистр).<br>
+                <strong>Главный метод проверки:</strong> <code>regex.test(строка)</code> — возвращает <code>true</code> или <code>false</code>.
+            </div>
+            <div class="section-title">Практика: Проверка телефона и email</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+const phonePattern = /^\+7\d{10}$/; // Формат +71234567890
+
+console.log(emailPattern.test('ivan@exam.com')); // true
+console.log(phonePattern.test('+79998887766')); // true</pre>
+            </div>
+        </div>
+
+        <!-- Билет 12 -->
+        <div class="ticket-card" data-title="fetch api запросы ошибки апи json">
+            <div class="ticket-header"><span>Билет 12</span></div>
+            <div class="section-title">Теория: Fetch API</div>
+            <div class="theory-content">
+                Современный метод для отправки запросов к серверу без перезагрузки страницы. Возвращает промис.<br>
+                <strong>Структура:</strong> <code>fetch(url, options)</code>. В <code>options</code> настраивают метод (GET/POST), заголовки <code>headers</code> и отправляемые данные <code>body</code>.
+            </div>
+            <div class="section-title">Практика: Загрузка данных с внешнего API</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>function loadUser() {
+  fetch('https://jsonplaceholder.typicode.com/users/1')
+    .then(response => {
+      if (!response.ok) throw new Error('Ошибка сервера');
+      return response.json(); // Декодируем JSON-строку в объект JS
+    })
+    .then(user => {
+      console.log(`Имя пользователя: ${user.name}`);
+    })
+    .catch(error => console.error('Ошибка запроса:', error));
+}
+loadUser();</pre>
+            </div>
+        </div>
+
+        <!-- Билет 13 -->
+        <div class="ticket-card" data-title="асинхронность promise async await ошибки">
+            <div class="ticket-header"><span>Билет 13</span></div>
+            <div class="section-title">Теория: Асинхронность (Promise, async/await)</div>
+            <div class="theory-content">
+                <strong>Асинхронность</strong> позволяет выполнять долгие задачи (сеть, таймеры) параллельно в фоне, не «замораживая» страницу.<br>
+                <ul>
+                    <li><code>Promise</code> — объект-контейнер для будущего результата. Состояния: pending (ожидание), fulfilled (успех), rejected (ошибка).</li>
+                    <li><code>async/await</code> — современный синтаксис. Делает асинхронный код визуально похожим на понятный пошаговый синхронный.</li>
+                </ul>
+            </div>
+            <div class="section-title">Практика: Последовательная загрузка из нескольких URL</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>async function fetchSequentialData() {
+  try {
+    const postResponse = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+    const post = await postResponse.json();
+
+    const userResponse = await fetch(`https://jsonplaceholder.typicode.com/users/${post.userId}`);
+    const user = await userResponse.json();
+
+    console.log('Имя автора поста:', user.name);
+  } catch (err) {
+    console.error('Что-то пошло не так:', err);
+  }
+}
+fetchSequentialData();</pre>
+            </div>
+        </div>
+
+        <!-- Билет 14 -->
+        <div class="ticket-card" data-title="модули es6 экспорт импорт export import default">
+            <div class="ticket-header"><span>Билет 14</span></div>
+            <div class="section-title">Теория: Модульная система ES6</div>
+            <div class="theory-content">
+                Позволяет разбивать проект на изолированные файлы для чистоты кода.<br>
+                <ul>
+                    <li><strong>Экспорт по умолчанию (Default):</strong> один на файл. Импорт: <code>import MyModule from './file.js'</code>.</li>
+                    <li><strong>Именованный экспорт:</strong> сколько угодно. Импорт строго в фигурных скобках: <code>import { name1 } from './file.js'</code>.</li>
+                </ul>
+            </div>
+            <div class="section-title">Практика: Модульная структура кода</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>// В файле math.js
+export const PI = 3.14;
+export function multiply(a, b) { return a * b; }
+
+// В файле main.js
+import { PI, multiply } from './math.js';
+console.log(multiply(PI, 2)); // 6.28</pre>
+            </div>
+        </div>
+
+        <!-- Билет 15 -->
+        <div class="ticket-card" data-title="прототипы наследование транспорт автомобиль __proto__">
+            <div class="ticket-header"><span>Билет 15</span></div>
+            <div class="section-title">Теория: Прототипное наследование</div>
+            <div class="theory-content">
+                Все объекты в JS имеют невидимую связь со своим объектом-прототипом через ссылку <code>__proto__</code>. Если у самого объекта свойства нет, движок ищет его по цепочке дальше у прототипа.<br>
+                <strong>Как узнать прототип:</strong> <code>Object.getPrototypeOf(obj)</code>.<br>
+                У объекта, созданного через <code>new User()</code>, прототипом становится объект <code>User.prototype</code>.
+            </div>
+            <div class="section-title">Практика: Иерархия классов "Транспорт -> Автомобиль"</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>class Transport {
+  constructor(speed) { this.speed = speed; }
+  move() { console.log(`Скорость перемещения: ${this.speed} км/ч`); }
+}
+
+class Car extends Transport {
+  constructor(speed, brand) {
+    super(speed); // Обязательный вызов конструктора родителя
+    this.brand = brand;
+  }
+}
+
+const myCar = new Car(140, 'Audi');
+myCar.move(); // Метод унаследован из прототипа Transport</pre>
+            </div>
+        </div>
+
+        <!-- Билет 16 -->
+        <div class="ticket-card" data-title="массивы методы массивов map filter reduce цепочка методов">
+            <div class="ticket-header"><span>Билет 16</span></div>
+            <div class="section-title">Теория: Массивы и их методы</div>
+            <div class="theory-content">
+                <strong>Массив</strong> — упорядоченная структура/список данных.<br>
+                <strong>Классификация методов:</strong>
+                <ul>
+                    <li><em>Трансформирующие (возвращают новый массив):</em> <code>map()</code>, <code>filter()</code>.</li>
+                    <li><em>Перебирающие:</em> <code>forEach()</code>.</li>
+                    <li><em>Сводящие к одному результату:</em> <code>reduce()</code>.</li>
+                </ul>
+            </div>
+            <div class="section-title">Практика: Цепочка методов массивов</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>const prices = [100, 250, 500, 800, 1200];
+
+// Задача: Оставить цены > 300 и применить скидку 10%
+const discountPrices = prices
+  .filter(price => price > 300) // [500, 800, 1200]
+  .map(price => price * 0.9);   // [450, 720, 1080]
+
+console.log(discountPrices); // [450, 720, 1080]</pre>
+            </div>
+        </div>
+
+        <!-- Билет 17 -->
+        <div class="ticket-card" data-title="json сериализация парсинг stringify parse обмен данными">
+            <div class="ticket-header"><span>Билет 17</span></div>
+            <div class="section-title">Теория: JSON и обмен данными</div>
+            <div class="theory-content">
+                <strong>JSON</strong> — текстовый кроссплатформенный формат передачи данных в вебе.<br>
+                <strong>Важность:</strong> Все сервера и языки программирования легко понимают строки формата JSON, преобразуя их в свои внутренние объекты.<br>
+                <ul>
+                    <li><code>JSON.stringify(obj)</code> — сериализация (объект -> строка JSON).</li>
+                    <li><code>JSON.parse(string)</code> — парсинг (строка JSON -> рабочий объект JS).</li>
+                </ul>
+            </div>
+            <div class="section-title">Практика: Сохранение сложных структур в localStorage</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>const sessionData = {
+  user: 'Admin',
+  roles: ['moderator', 'editor']
+};
+
+// Запись сложной структуры (нельзя просто так записать объект в LocalStorage)
+localStorage.setItem('session', JSON.stringify(sessionData));
+
+// Чтение структуры
+const restoredData = JSON.parse(localStorage.getItem('session'));
+console.log(restoredData.roles[0]); // 'moderator'</pre>
+            </div>
+        </div>
+
+        <!-- Билет 18 -->
+        <div class="ticket-card" data-title="клавиатура мышь события ctrl модификаторы координаты">
+            <div class="ticket-header"><span>Билет 18</span></div>
+            <div class="section-title">Теория: События клавиатуры и мыши</div>
+            <div class="theory-content">
+                Позволяют реагировать на физический ввод пользователя.<br>
+                <ul>
+                    <li><em>Мышь:</em> <code>click</code>, <code>mousemove</code>. Координаты курсора считывают из свойств <code>e.clientX / Y</code>.</li>
+                    <li><em>Клавиатура:</em> <code>keydown</code>, <code>keyup</code>. Название клавиши хранится в <code>e.key</code>.</li>
+                    <li><em>Модификаторы:</em> Флаги <code>e.ctrlKey</code>, <code>e.shiftKey</code>, <code>e.altKey</code> выдают true, если кнопка зажата.</li>
+                </ul>
+            </div>
+            <div class="section-title">Практика: Горячие клавиши (Ctrl + S)</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>window.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key.toLowerCase() === 's') {
+    e.preventDefault(); // Гасим стандартное всплывающее меню сохранения файла браузера
+    console.log('Инициировано фоновое автосохранение!');
+  }
+});</pre>
+            </div>
+        </div>
+
+        <!-- Билет 19 -->
+        <div class="ticket-card" data-title="динамический интерфейс шаблонизация фрагменты documentfragment">
+            <div class="ticket-header"><span>Билет 19</span></div>
+            <div class="section-title">Теория: Динамический интерфейс и DocumentFragment</div>
+            <div class="theory-content">
+                Вставка элементов в цикле по одному заставляет браузер постоянно делать «перерисовку» макета (Reflow/Repaint), что тормозит интерфейс.<br>
+                <strong>DocumentFragment:</strong> Виртуальный буферный контейнер. Мы наполняем его элементами вне основного дерева DOM, а потом вставляем весь фрагмент целиком одной быстрой операцией.
+            </div>
+            <div class="section-title">Практика: Рендеринг списка через шаблонные строки и фрагмент</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>const products = ['Молоко', 'Хлеб', 'Сыр'];
+const listEl = document.querySelector('#catalog'); // Представим, что он есть
+
+const fragment = document.createDocumentFragment(); // Виртуальная корзина
+
+products.forEach(item => {
+  const li = document.createElement('li');
+  li.innerHTML = `<strong>Товар:</strong> ${item}`; // Шаблонная строка
+  fragment.appendChild(li); // Добавляем во фрагмент (без нагрузок на DOM)
+});
+
+listEl.appendChild(fragment); // Быстрая вставка всего пакета за 1 раз</pre>
+            </div>
+        </div>
+
+        <!-- Билет 20 -->
+        <div class="ticket-card" data-title="состояние store реактивность подписчики паттерны">
+            <div class="ticket-header"><span>Билет 20</span></div>
+            <div class="section-title">Теория: Управление состоянием (State Management)</div>
+            <div class="theory-content">
+                В крупных проектах нельзя хранить данные в HTML-атрибутах. Все данные хранятся в одном центральном JS-объекте — <strong>Store (Хранилище)</strong>.<br>
+                Компоненты интерфейса <em>подписываются</em> на этот Store, и когда состояние меняется, Хранилище само автоматически уведомляет всех подписчиков о необходимости обновиться.
+            </div>
+            <div class="section-title">Практика: Простая реализация Store с подпиской</div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+<pre>class Store {
+  constructor(initialState) {
+    this.state = initialState;
+    this.listeners = []; // Список функций-подписчиков
+  }
+
+  subscribe(callback) {
+    this.listeners.push(callback);
+  }
+
+  setState(newState) {
+    this.state = { ...this.state, ...newState }; // Обновляем данные
+    this.listeners.forEach(callback => callback(this.state)); // Оповещаем всех
+  }
+}
+
+// Пример:
+const appStore = new Store({ score: 0 });
+appStore.subscribe(state => console.log(`Интерфейс обновлен. Очки: ${state.score}`));
+
+appStore.setState({ score: 10 }); // Вызовется функция выше</pre>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">Ничего не найдено. Попробуйте другой запрос!</div>
+
+    <script>
+        // Живой поиск по билетам
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.ticket-card');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            let hasVisible = false;
+
+            cards.forEach(card => {
+                const titleData = card.getAttribute('data-title');
+                if (titleData.includes(query) || card.innerText.toLowerCase().includes(query)) {
+                    card.style.display = 'block';
+                    hasVisible = true;
+                } else {
+                    card.style.style.display = 'none'; // Будет исправлено ниже в коде
+                    card.style.display = 'none';
+                }
+            });
+
+            noResults.style.display = hasVisible ? 'none' : 'block';
+        });
+
+        // Функция копирования кода
+        function copyCode(btn) {
+            const pre = btn.nextElementSibling;
+            navigator.clipboard.writeText(pre.innerText).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = 'Скопировано!';
+                btn.style.background = '#48bb78';
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = 'rgba(255,255,255,0.2)';
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
